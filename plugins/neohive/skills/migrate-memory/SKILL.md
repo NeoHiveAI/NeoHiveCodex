@@ -93,18 +93,16 @@ For each candidate, assign:
 
 **Tags:** 3–6 domain-specific terms someone would search for.
 
-## Phase 4 — Pick a target Index
+## Phase 4 — Check the Hive is reachable
 
-Call `list_indexes`. Report the list with descriptions. Ask the user which Index should receive these memories. Recommend the Index whose description best matches the project (e.g. an Index whose description names the repo's primary language or domain).
-
-If only one Index exists, skip the question: "Using the only available Index: `<name>`."
+Call `list_indexes` to confirm the NeoHive server answers. Do not ask the user to pick an Index. `memory_store` has no Index setting and always writes to the Hive's Knowledge Index. If the user asks for a different Index, explain that migrated memories always go to the Knowledge Index. Announce "Memories will be stored in this Hive's Knowledge Index."
 
 ## Phase 5 — Preview and confirm
 
 Build a preview table of **only the `project`-scoped candidates**:
 
 ```
-Ready to migrate N project-scoped memories to index `<index-name>`.
+Ready to migrate N project-scoped memories to this Hive's Knowledge Index.
 (Skipping M user-scoped + K ambiguous candidates — see below.)
 
  #    type         imp   content (first 80 chars)
@@ -139,7 +137,6 @@ For each approved candidate:
     - **Weak/partial match:** store anyway — new semantic angle.
     - **No match:** store.
 3. Call `memory_store` with:
-    - `index`: the chosen Index
     - `content`: the candidate content (full, not truncated)
     - `type`, `tags`, `importance` from Phase 3
     - `metadata`: `{"source": "migrate-memory", "origin_file": "<path>", "origin_line": <line>}`
