@@ -9,7 +9,13 @@ An OpenAI Codex plugin for the [NeoHive](https://neohive.ai) cognitive memory sy
 
 ### 1. Install the plugin
 
-Follow your Codex plugin install flow for GitHub sources pointing at `NeoHiveAi/NeoHiveCodex`. See the [official Codex plugin docs](https://developers.openai.com/codex/plugins/build) for the current install command on your platform.
+Codex installs plugins through marketplaces. Add the NeoHive marketplace from your terminal:
+
+```bash
+codex plugin marketplace add NeoHiveAI/NeoHiveCodex
+```
+
+Then start Codex, enter `/plugins`, install **NeoHive**, and start a new Codex session so its skills load. See the [official Codex plugin docs](https://developers.openai.com/codex/plugins/build) for more.
 
 ### 2. Run the guided setup
 
